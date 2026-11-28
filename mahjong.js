@@ -250,7 +250,7 @@
       const sym = SYM[t.face];
       html.push(
         '<button type="button" class="mj z' + t.z + " kind-" + sym.kind + (showName ? " named" : "") +
-        (state.selected === t ? " sel" : "") + (t.alive && !freeSet.has(t.i) ? " blocked" : "") + (t.alive ? "" : " gone") + '" data-i="' + t.i + '" aria-label="' + sym.name + '" ' +
+        (state.selected === t ? " sel" : "") + (t.alive && freeSet.has(t.i) ? " free" : "") + (t.alive && !freeSet.has(t.i) ? " blocked" : "") + (t.alive ? "" : " gone") + '" data-i="' + t.i + '" aria-label="' + sym.name + '" ' +
         'style="left:' + left + "px;top:" + top + "px;width:" + box + "px;height:" + boy + "px;" +
         "--tw:" + m.tw + "px;--th:" + m.th + "px;--e:" + m.e + "px;--lift:" + lift + "px;--icon:" + glyph + "px;--name:" + namePx + "px;" +
         grainVars(t.i * 7 + t.z, 400) +

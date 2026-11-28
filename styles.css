@@ -101,6 +101,11 @@ body { display: flex; justify-content: center; }
   border-radius: 2px 0 0 2px;
   z-index: 1;
 }
+/* Free tiles: a clear Norwegian-blue line on the left of the face (~3px at 64px wide). */
+.mj.free .mj-west {
+  width: max(3px, calc(var(--tw) * 5 / 64));
+  background: #87CEEB;
+}
 .mj-east {
   position: absolute;
   left: var(--tw); top: 0;
@@ -165,10 +170,10 @@ body { display: flex; justify-content: center; }
 .mj.sel .mj-face { outline: 3px solid var(--focus); outline-offset: 1px; filter: brightness(var(--br, 1)); }
 .mj.hint .mj-face { outline: 3px solid var(--legal); outline-offset: 1px; filter: brightness(var(--br, 1)); }
 .mj.gone { visibility: hidden; pointer-events: none; }
-.mj:not(.gone):hover .mj-face { filter: brightness(calc(var(--br, 1) * 1.06)); }
+.mj.blocked { cursor: default; }
+.mj:not(.gone):not(.blocked):hover .mj-face { filter: brightness(calc(var(--br, 1) * 1.06)); }
 /* Blocked tiles recede a little; emblems stay legible. Free tiles keep full layer brightness. */
 .mj.blocked .mj-face { filter: brightness(calc(var(--br, 1) * 0.86)) saturate(0.80); }
-.mj.blocked:not(.gone):hover .mj-face { filter: brightness(calc(var(--br, 1) * 0.94)) saturate(0.88); }
 .mj.sel.blocked .mj-face,
 .mj.hint.blocked .mj-face { filter: brightness(var(--br, 1)); }
 
