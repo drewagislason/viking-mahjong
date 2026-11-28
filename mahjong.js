@@ -16,7 +16,7 @@
       ["urd", "Urd", "urd"], ["verdandi", "Verdandi", "verdandi"], ["skuld", "Skuld", "skuld"], ["wyrd", "Wyrd", "wyrd"]] },
     { key: "dragon", name: "Dragons", kind: "dragon", tiles: [
       ["dragonRed", "Red", "dragonSolid", "#a3201c"], ["dragonGreen", "Green", "dragonSolid", "#1f6b34"],
-      ["dragonBlue", "Blue", "dragonSolid", "#1d4f91"], ["dragonWhite", "White", "dragonHollow"]] },
+      ["dragonBlue", "Blue", "dragonSolid", "#586483"], ["dragonWhite", "White", "dragonWhite"]] },
     { key: "dir", name: "Directions", kind: "dir", tiles: [
       ["north", "North", "north"], ["south", "South", "south"], ["east", "East", "east"], ["west", "West", "west"]] },
     { key: "ship", name: "Longships", kind: "ship", tiles: [
