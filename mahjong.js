@@ -325,7 +325,19 @@
     renderBoard();
     updateStatus();
   }
-  function randomSeed() { return (Math.random() * 0xffffffff) >>> 0; }
+  function randomSeed() {
+    let s = Date.now() >>> 0;
+    if (typeof performance !== "undefined" && typeof performance.now === "function") {
+      s ^= Math.floor(performance.now() * 1000) >>> 0;
+      s = Math.imul(s ^ (s >>> 16), 0x45d9f3b) >>> 0;
+    }
+    if (typeof crypto !== "undefined" && typeof crypto.getRandomValues === "function") {
+      const buf = new Uint32Array(1);
+      crypto.getRandomValues(buf);
+      s ^= buf[0];
+    }
+    return s >>> 0;
+  }
 
   document.getElementById("newgame").addEventListener("click", () => newDeal(randomSeed()));
   document.getElementById("restart").addEventListener("click", restart);
@@ -399,5 +411,5 @@
   if (params.get("view") === "sets" || params.get("view") === "runes" || params.get("view") === "compare" || params.get("view") === "norns") { renderCloseup(params.get("view")); return; }
   let idx = LAYOUT_ORDER.indexOf((params.get("layout") || "turtle").toLowerCase());
   if (idx < 0) idx = 0;
-  newDeal(params.get("seed") ? Number(params.get("seed")) : 0xA5E1D01, idx);
+  newDeal(params.get("seed") ? Number(params.get("seed")) : randomSeed(), idx);
 })();
