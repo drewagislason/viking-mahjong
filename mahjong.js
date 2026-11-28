@@ -239,6 +239,7 @@
     const glyph = showName ? Math.round(m.tw * 0.58) : Math.round(m.tw * (m.tw < 30 ? 0.8 : 0.7));
     const namePx = Math.max(6, Math.min(Math.round(m.tw * 0.145), Math.floor((m.tw - 4) / 5.6)));
     const html = [];
+    const freeSet = new Set(freeTiles(tiles).map((t) => t.i));
     tiles.slice().sort((p, q) => p.z - q.z || p.y - q.y || p.x - q.x).forEach((t) => {
       /* Faces sit on the grid only. No per-layer x/y offset, so a row is one straight line. */
       const left = ((t.x - b.minX) / 2) * m.tw;
@@ -249,7 +250,7 @@
       const sym = SYM[t.face];
       html.push(
         '<button type="button" class="mj z' + t.z + " kind-" + sym.kind + (showName ? " named" : "") +
-        (state.selected === t ? " sel" : "") + (t.alive ? "" : " gone") + '" data-i="' + t.i + '" aria-label="' + sym.name + '" ' +
+        (state.selected === t ? " sel" : "") + (t.alive && !freeSet.has(t.i) ? " blocked" : "") + (t.alive ? "" : " gone") + '" data-i="' + t.i + '" aria-label="' + sym.name + '" ' +
         'style="left:' + left + "px;top:" + top + "px;width:" + box + "px;height:" + boy + "px;" +
         "--tw:" + m.tw + "px;--th:" + m.th + "px;--e:" + m.e + "px;--lift:" + lift + "px;--icon:" + glyph + "px;--name:" + namePx + "px;" +
         grainVars(t.i * 7 + t.z, 400) +
@@ -257,7 +258,7 @@
            covers this tile's east/south 3D edge and drop shadow. Higher layers still win. */
         "z-index:" + (t.z * 10000 + (t.x + t.y) * 100 + t.x) + '">' +
         '<span class="mj-shadow"></span><span class="mj-east"></span><span class="mj-south"></span>' +
-        '<span class="mj-face">' + faceHTML(sym, showName) + "</span></button>"
+        '<span class="mj-face">' + faceHTML(sym, showName) + '</span><span class="mj-west"></span></button>'
       );
     });
     boardEl.innerHTML = html.join("");
@@ -351,7 +352,7 @@
     return '<div class="mj kind-' + sym.kind + ' z' + (z ? "1" : "0") + '" style="position:relative;width:' + (tw + Math.max(e, lift)) + "px;height:" + (th + Math.max(e, lift)) + "px;" +
       "--tw:" + tw + "px;--th:" + th + "px;--e:" + e + "px;--lift:" + lift + "px;--icon:" + icon + "px;--name:" + Math.round(tw * 0.15) + "px;" + grainVars(n, 400) + '">' +
       '<span class="mj-shadow"></span><span class="mj-east"></span><span class="mj-south"></span>' +
-      '<span class="mj-face">' + faceHTML(sym, true) + "</span></div>";
+      '<span class="mj-face">' + faceHTML(sym, true) + '</span><span class="mj-west"></span></div>';
   }
   function renderCloseup(view) {
     document.body.classList.add("closeup-mode");

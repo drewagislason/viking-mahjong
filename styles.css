@@ -91,6 +91,16 @@ body { display: flex; justify-content: center; }
   /* Soft drop shadow — not a solid slab — so height reads without looking like extra tiles. */
   box-shadow: var(--lift, 3px) var(--lift, 3px) calc(var(--lift, 3px) * 0.8) rgba(0,0,0,.55);
 }
+.mj-west {
+  /* Thin darker lip on the face, not an extrusion, so it can't leak under a neighbour. */
+  position: absolute;
+  left: 0; top: 0;
+  width: max(1px, calc(var(--e) * 0.45));
+  height: var(--th);
+  background: linear-gradient(to right, rgba(40, 28, 10, 0.38), rgba(40, 28, 10, 0.0));
+  border-radius: 2px 0 0 2px;
+  z-index: 1;
+}
 .mj-east {
   position: absolute;
   left: var(--tw); top: 0;
@@ -152,9 +162,15 @@ body { display: flex; justify-content: center; }
 }
 .mj.named .mj-face { padding: 5% 1px 6%; justify-content: center; }
 .mj.named .mj-icon { flex: 0 0 auto; }
-.mj.sel .mj-face { outline: 3px solid var(--focus); outline-offset: 1px; }
+.mj.sel .mj-face { outline: 3px solid var(--focus); outline-offset: 1px; filter: brightness(var(--br, 1)); }
+.mj.hint .mj-face { outline: 3px solid var(--legal); outline-offset: 1px; filter: brightness(var(--br, 1)); }
 .mj.gone { visibility: hidden; pointer-events: none; }
 .mj:not(.gone):hover .mj-face { filter: brightness(calc(var(--br, 1) * 1.06)); }
+/* Blocked tiles recede a little; emblems stay legible. Free tiles keep full layer brightness. */
+.mj.blocked .mj-face { filter: brightness(calc(var(--br, 1) * 0.86)) saturate(0.80); }
+.mj.blocked:not(.gone):hover .mj-face { filter: brightness(calc(var(--br, 1) * 0.94)) saturate(0.88); }
+.mj.sel.blocked .mj-face,
+.mj.hint.blocked .mj-face { filter: brightness(var(--br, 1)); }
 
 /* Set tints: same real grain, only a colour wash differs, so a set is easy to spot. */
 .mj.kind-god .mj-face    { background-image: linear-gradient(165deg, rgba(255,235,190,.35) 0%, rgba(225,175,90,.30) 55%, rgba(185,130,50,.38) 100%), url("images/wood-grain.jpg"); }
