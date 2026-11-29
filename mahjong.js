@@ -269,16 +269,28 @@
   const winBoxEl = document.getElementById("status-win");
   const sceneEl = document.getElementById("win-scene");
 
+  const jokeEl = document.getElementById("win-joke");
+  const jokeTextEl = document.getElementById("win-joke-text");
+
   function showWinScene() {
+    const entering = !state.won;
     state.won = true;
     if (wrapEl) wrapEl.hidden = true;
     if (sceneEl) { sceneEl.hidden = false; sceneEl.setAttribute("aria-hidden", "false"); }
+    if (jokeEl) {
+      if (entering && window.__vmjJokes && typeof window.__vmjJokes.next === "function") {
+        const text = window.__vmjJokes.next();
+        if (jokeTextEl) jokeTextEl.textContent = text || "";
+      }
+      jokeEl.hidden = false;
+    }
     if (appEl) appEl.classList.add("won");
   }
   function hideWinScene() {
     state.won = false;
     if (wrapEl) wrapEl.hidden = false;
     if (sceneEl) { sceneEl.hidden = true; sceneEl.setAttribute("aria-hidden", "true"); }
+    if (jokeEl) jokeEl.hidden = true;
     if (appEl) appEl.classList.remove("won");
   }
 

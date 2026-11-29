@@ -18,7 +18,7 @@
   display: block;
   width: 100%;
   height: auto;
-  max-width: min(100%, calc(min(56vh, 500px) * 720 / 560));
+  max-width: min(100%, calc(min(36vh, 300px) * 720 / 560));
   margin: 0 auto;
   border-radius: 4px;
 }
@@ -83,6 +83,52 @@
   .arm  { transform: rotate(-2deg); }
 }
 
+
+/* When the ending is showing, keep title + ship + joke + buttons + win box on one screen. */
+#app.won .title { padding: 6px 0 4px; }
+#app.won .frame { padding-bottom: 8px; }
+#app.won { gap: .5rem; }
+
+.win-joke[hidden] { display: none !important; }
+.win-joke {
+  margin: 8px auto 0;
+  max-width: min(100%, 38rem);
+  background: #f4ecd8;
+  color: #14110e;
+  border: 1px solid #c4b48a;
+  border-radius: 4px;
+  padding: .6rem .85rem .65rem;
+  text-align: left;
+  box-sizing: border-box;
+}
+.win-joke-label {
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #6a522c;
+  margin: 0 0 .3rem;
+}
+.win-joke-text {
+  margin: 0;
+  font-size: .95rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  word-wrap: break-word;
+}
+
+@media (max-width: 520px) {
+  #app.won { gap: .4rem; padding-top: .4rem; padding-bottom: .75rem; }
+  #app.won .title { padding: 4px 0 2px; }
+  .win-joke { margin-top: 6px; padding: .5rem .7rem .55rem; }
+  .win-joke-text { font-size: .88rem; line-height: 1.38; }
+}
+
+@media (max-height: 700px) {
+  .win-scene svg { max-width: min(100%, calc(min(30vh, 240px) * 720 / 560)); }
+  .win-joke-text { font-size: .88rem; }
+}
+
 /* Win text box typography (the green .status.win look stays in styles.css). */
 .status.win { padding: .7rem .85rem .65rem; }
 .status-win[hidden], .status-play[hidden] { display: none !important; }
@@ -112,4 +158,12 @@
 @media (min-width: 800px) {
   .win-en { font-size: 1.5rem; }
   .win-runes svg { height: 2rem; }
+}
+
+@media (max-width: 520px) {
+  #app.won .status.win { padding: .55rem .7rem .5rem; }
+  #app.won .win-en { font-size: 1.05rem; }
+  #app.won .win-runes { margin: .35rem 0 .1rem; }
+  #app.won .win-runes svg { height: 1.15rem; }
+  #app.won .win-no { font-size: .74rem; margin-top: .1rem; }
 }
