@@ -1,0 +1,115 @@
+/* Copyright (c) 2026 Drew Gislason */
+/* Win-ending longship scene and win-status typography.
+   Kept in its own file so it can drop in next to styles.css. */
+
+/* Hidden must beat .win-scene { display: flex } (UA [hidden] is only display:none). */
+.win-scene[hidden] { display: none !important; }
+
+.win-scene {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  display: flex;
+  justify-content: center;
+  background: transparent;
+}
+.win-scene svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: min(100%, calc(min(56vh, 500px) * 720 / 560));
+  margin: 0 auto;
+  border-radius: 4px;
+}
+
+/* Origins are in the 720x560 scene viewBox (ship traces + steersman). */
+.ship {
+  transform-origin: 390.08px 391.94px;
+  animation: ship-bob 3.6s ease-in-out infinite;
+}
+.sail {
+  transform-origin: 388.2px 64.87px;
+  animation: sail-billow 2.8s ease-in-out infinite;
+}
+.pennant {
+  transform-origin: 416.39px 29.16px;
+  animation: pennant-flutter 1.8s ease-in-out infinite;
+}
+.arm {
+  transform-origin: 480.3px 341.19px;
+  animation: arm-steer 3.6s ease-in-out infinite;
+}
+.beard {
+  transform-origin: 469.02px 312.99px;
+  animation: beard-sway 2.5s ease-in-out infinite;
+}
+.wave-far  { animation: wave-scroll 14s linear infinite; }
+.wave-mid  { animation: wave-scroll 9s linear infinite; }
+.wave-near { animation: wave-scroll 6s linear infinite; }
+
+@keyframes ship-bob {
+  0%, 100% { transform: translate(0, 0) rotate(-1.1deg); }
+  50%      { transform: translate(3px, 5px) rotate(1.3deg); }
+}
+@keyframes sail-billow {
+  0%, 100% { transform: scale(1, 1) skewX(0deg); }
+  50%      { transform: scale(1.03, 0.985) skewX(-0.8deg); }
+}
+@keyframes pennant-flutter {
+  0%, 100% { transform: rotate(-7deg); }
+  50%      { transform: rotate(9deg); }
+}
+@keyframes arm-steer {
+  0%, 100% { transform: rotate(-6deg); }
+  50%      { transform: rotate(5deg); }
+}
+@keyframes beard-sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50%      { transform: rotate(3.5deg); }
+}
+@keyframes wave-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-200px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ship, .sail, .pennant, .arm, .beard, .wave-far, .wave-mid, .wave-near {
+    animation: none !important;
+  }
+  .ship { transform: translate(2px, 3px) rotate(0.4deg); }
+  .sail { transform: scale(1.015, 0.992) skewX(-0.4deg); }
+  .pennant { transform: rotate(2deg); }
+  .arm  { transform: rotate(-2deg); }
+}
+
+/* Win text box typography (the green .status.win look stays in styles.css). */
+.status.win { padding: .7rem .85rem .65rem; }
+.status-win[hidden], .status-play[hidden] { display: none !important; }
+.win-en { font-size: 1.35rem; letter-spacing: .02em; line-height: 1.25; }
+.win-runes {
+  display: flex;
+  justify-content: center;
+  margin: .5rem 0 .2rem;
+  color: var(--rune-accent);
+  line-height: 0;
+  overflow: hidden;
+}
+.win-runes svg {
+  display: block;
+  height: 1.7rem;
+  width: auto;
+  max-width: 100%;
+  overflow: visible;
+}
+.win-no { font-size: .85rem; font-weight: 500; letter-spacing: .04em; color: var(--legal); margin-top: .15rem; }
+
+@media (max-width: 520px) {
+  .win-en { font-size: 1.15rem; }
+  .win-runes svg { height: 1.25rem; }
+  .win-no { font-size: .78rem; }
+}
+@media (min-width: 800px) {
+  .win-en { font-size: 1.5rem; }
+  .win-runes svg { height: 2rem; }
+}

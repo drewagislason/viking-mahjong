@@ -151,7 +151,7 @@
     return "--tex:" + tex + "px;--bx:" + (-bx).toFixed(0) + "px;--by:" + (-by).toFixed(0) + "px;";
   }
 
-  const state = { index: 0, tiles: [], solution: [], seed: 1, selected: null, undo: [] };
+  const state = { index: 0, tiles: [], solution: [], seed: 1, selected: null, undo: [], won: false };
 
   function bounds(tiles) {
     let minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9, maxZ = 0;
@@ -265,13 +265,43 @@
   }
 
   function layoutDef() { return LAYOUTS[LAYOUT_ORDER[state.index]]; }
-  function setStatus(msg, win) { statusEl.textContent = msg; statusEl.classList.toggle("win", !!win); }
+  const playEl = document.getElementById("status-play");
+  const winBoxEl = document.getElementById("status-win");
+  const sceneEl = document.getElementById("win-scene");
+
+  function showWinScene() {
+    state.won = true;
+    if (wrapEl) wrapEl.hidden = true;
+    if (sceneEl) { sceneEl.hidden = false; sceneEl.setAttribute("aria-hidden", "false"); }
+    if (appEl) appEl.classList.add("won");
+  }
+  function hideWinScene() {
+    state.won = false;
+    if (wrapEl) wrapEl.hidden = false;
+    if (sceneEl) { sceneEl.hidden = true; sceneEl.setAttribute("aria-hidden", "true"); }
+    if (appEl) appEl.classList.remove("won");
+  }
+
+  function setStatus(msg, win) {
+    statusEl.classList.toggle("win", !!win);
+    if (win) {
+      showWinScene();
+      if (playEl) playEl.hidden = true;
+      if (winBoxEl) winBoxEl.hidden = false;
+      if (window.__vmjWin && typeof window.__vmjWin.paint === "function") window.__vmjWin.paint();
+    } else {
+      hideWinScene();
+      if (winBoxEl) winBoxEl.hidden = true;
+      if (playEl) { playEl.hidden = false; playEl.textContent = msg; }
+      else statusEl.textContent = msg;
+    }
+  }
   function syncUndo() { document.getElementById("undo").disabled = state.undo.length === 0; }
 
   function updateStatus(note) {
     const left = state.tiles.filter((t) => t.alive).length;
     const head = layoutDef().name + " (" + (state.index + 1) + " of " + LAYOUT_ORDER.length + ")";
-    if (left === 0) { setStatus(head + " · The board is clear. Well fought.", true); return; }
+    if (left === 0) { setStatus(head + " · The board is clear. Well fought.", true); syncUndo(); return; }
     if (note) { setStatus(head + " · " + note); return; }
     const counts = {};
     freeTiles(state.tiles).forEach((t) => { const k = SYM[t.face].match; counts[k] = (counts[k] || 0) + 1; });
@@ -306,6 +336,7 @@
     state.undo = [];
     const d = deal(layoutDef().positions, mulberry32(state.seed));
     state.tiles = d.tiles; state.solution = d.solution;
+    hideWinScene();
     renderBoard();
     updateStatus();
   }
@@ -313,6 +344,7 @@
     state.tiles.forEach((t) => { t.alive = true; });
     state.selected = null;
     state.undo = [];
+    hideWinScene();
     renderBoard();
     updateStatus();
   }
@@ -322,6 +354,7 @@
     state.tiles[pair[0]].alive = true;
     state.tiles[pair[1]].alive = true;
     state.selected = null;
+    hideWinScene();
     renderBoard();
     updateStatus();
   }
@@ -350,7 +383,7 @@
     if (state._fitRaf) return;
     state._fitRaf = requestAnimationFrame(() => {
       state._fitRaf = 0;
-      if (state.tiles.length) renderBoard();
+      if (state.tiles.length && !state.won) renderBoard();
     });
   }
   window.addEventListener("resize", scheduleRender);
@@ -404,7 +437,8 @@
 
   /* ---------- test hook (used by the automated checks) ---------- */
   window.__vmj = { deal: deal, isFree: isFree, matches: matches, mulberry32: mulberry32, SYM: SYM, LAYOUTS: LAYOUTS, LAYOUT_ORDER: LAYOUT_ORDER,
-    state: state, onTile: onTile, renderBoard: renderBoard, undo: undo, viewSize: viewSize };
+    state: state, onTile: onTile, renderBoard: renderBoard, undo: undo, viewSize: viewSize,
+    showWinScene: showWinScene, hideWinScene: hideWinScene };
 
   /* ---------- start ---------- */
   const params = new URLSearchParams(location.search);
